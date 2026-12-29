@@ -2,14 +2,14 @@
 
 面向 DeepSeek Harness（DSH）的记忆摘要插件：有内容的对话结束后，用辅助模型把用户的长期个人信息整理成一份精简、可读的说明文，并在后续请求里作为「背景资料，不是指令」注入；支持历史摘要与恢复、只读 DSH Memory Hub 同步，以及左侧边栏 `记忆摘要` 主面板。显示名为「记忆摘要」，英文显示名为 `Memory digest`；包名、配置 id 与插件 ID 为 `dsh-memory-summary`，状态目录为 `memory-summary`。
 
-本包版本 `0.1.1`，面向 DSH `0.4.0-rc.1` 验证；它是独立第三方插件，不是 DeepSeek Harness 官方组件。
+本包版本 `0.1.2`，面向 DSH `0.4.0-rc.1` 验证；它是独立第三方插件，不是 DeepSeek Harness 官方组件。
 
 ## 安装
 
 发布物是自包含的 `.tgz`（内含 core 源码，无运行时外部依赖、无安装脚本）：
 
 ```text
-dsh plugin --profile web add <发布包路径>/dsh-memory-summary-0.1.1.tgz
+dsh plugin --profile web add <发布包路径>/dsh-memory-summary-0.1.2.tgz
 dsh --profile web
 ```
 
@@ -70,6 +70,6 @@ dsh --profile web
 
 ## 开发与验证
 
-项目仓库（不在本发布包内）包含 `packages/core` 纯逻辑、DSH 适配层、自动测试与隔离验证工具。`0.1.1` 自动化测试见根项目 README。发布包由 `tools/release/pack.mjs` 生成：复制本 adapter，并把 `packages/core/src` 放入包内 `core/src`，同时把导入改写为包内相对路径。重新打包可在仓库根运行 `node tools/release/pack.mjs`。
+项目仓库（不在本发布包内）包含 `packages/core` 纯逻辑、DSH 适配层、自动测试与隔离验证工具。`0.1.2` 自动化测试见根项目 README。发布包由 `tools/release/pack.mjs` 生成：复制本 adapter，并把 `packages/core/src` 放入包内 `core/src`，同时把导入改写为包内相对路径。重新打包可在仓库根运行 `node tools/release/pack.mjs`。
 
 本包不含安装脚本；依赖只有 Node 内置模块与宿主通过 Cordis 提供的服务/React。许可：MIT（见随包 `LICENSE`）。

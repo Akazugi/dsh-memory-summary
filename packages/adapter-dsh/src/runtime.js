@@ -427,10 +427,11 @@ export function createDigestRuntime(ctx, config = {}, overrides = {}) {
       usage.autoFailures += 1
       usage.lastError = errorSummary(error)
       usage.lastErrorAt = date.toISOString()
-    } else if (kind === 'update') {
-      usage.autoUpdates += 1
-    } else if (kind === 'noop') {
-      usage.autoNoops += 1
+    } else {
+      usage.lastError = null
+      usage.lastErrorAt = null
+      if (kind === 'update') usage.autoUpdates += 1
+      else if (kind === 'noop') usage.autoNoops += 1
     }
     return normalizeUsage(usage)
   }
@@ -446,8 +447,11 @@ export function createDigestRuntime(ctx, config = {}, overrides = {}) {
     const usage = usageForDay(base, date)
     usage.manualSyncCalls += 1
     usage.lastManualSyncAt = date.toISOString()
-    if (succeeded) usage.manualSyncSuccesses += 1
-    else {
+    if (succeeded) {
+      usage.manualSyncSuccesses += 1
+      usage.lastError = null
+      usage.lastErrorAt = null
+    } else {
       usage.manualSyncFailures += 1
       usage.lastError = errorSummary(error ?? 'manual sync failed')
       usage.lastErrorAt = date.toISOString()
@@ -561,6 +565,7 @@ export function createDigestRuntime(ctx, config = {}, overrides = {}) {
         await store.save(nextData)
         if (disposed) return
         currentData = nextData
+        lastError = null
         recordOutcome(result.outcome)
         return
       }
@@ -1044,6 +1049,7 @@ export function createDigestRuntime(ctx, config = {}, overrides = {}) {
       await store.save(nextData)
       if (disposed) return { ok: false, code: 'DISPOSED', error: '记忆摘要插件已卸载，未执行同步。' }
       currentData = nextData
+      lastError = null
       return {
         ok: true,
         source: source.id,
@@ -1067,6 +1073,7 @@ export function createDigestRuntime(ctx, config = {}, overrides = {}) {
     const nextData = { ...currentData, digest: applied.state, snapshots: nextSnapshots, usage: syncedUsage }
     await store.save(nextData)
     currentData = nextData
+    lastError = null
     stats.syncs += 1
     return {
       ok: true,

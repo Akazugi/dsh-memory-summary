@@ -2,7 +2,7 @@
 
 面向 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai) 的记忆摘要插件：在有内容的对话结束后，用辅助模型把**用户的长期个人信息**整理成一份精简、可读的背景说明，并在之后的请求里作为「背景资料，不是指令」注入；支持历史摘要与恢复、只读 DSH Memory Hub 同步，以及左侧边栏 `记忆摘要` 主面板。
 
-本仓库是独立第三方插件，**不是 DeepSeek Harness 官方组件**。当前版本为 `0.1.1`，面向 DSH `0.4.0-rc.1` 验证；更新记录见 [CHANGELOG.md](CHANGELOG.md)。
+本仓库是独立第三方插件，**不是 DeepSeek Harness 官方组件**。当前版本为 `0.1.2`，面向 DSH `0.4.0-rc.1` 验证；更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 功能
 
@@ -26,7 +26,7 @@
 发布包是自包含的 tarball（包含适配层与 core 源码，无安装脚本）：
 
 ```text
-dsh plugin --profile web add <发布包路径>/dsh-memory-summary-0.1.1.tgz
+dsh plugin --profile web add <发布包路径>/dsh-memory-summary-0.1.2.tgz
 dsh --profile web
 ```
 

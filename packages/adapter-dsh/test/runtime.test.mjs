@@ -1935,6 +1935,108 @@ test('persisted last model error is sanitized and truncated', async () => {
   }
 })
 
+test('a successful automatic update clears a previous model error from usage and runtime state', async () => {
+  const saved = []
+  let calls = 0
+  const initial = createEmptyStore()
+  initial.usage.autoCalls = 2
+  initial.usage.autoFailures = 1
+  initial.usage.lastError = 'earlier provider failure'
+  initial.usage.lastErrorAt = '2026-12-26T11:00:00.000Z'
+  const runtime = createDigestRuntime({ logger: { warn() {} } }, FAST_CONFIG, {
+    store: {
+      loadSync: () => structuredClone(initial),
+      async save(data) { saved.push(structuredClone(data)) },
+    },
+    now: () => NOW,
+    callModel: async () => {
+      calls += 1
+      if (calls === 1) throw new Error('temporary provider failure')
+      return UPDATE_JSON
+    },
+  })
+  try {
+    const first = makeSession('error-then-success-1', [])
+    runtime.handleSessionEvent(first, appendTurn(first, 0, '第一次调用会失败。', '好的。'))
+    await runtime.idle()
+    assert.equal(runtime.stats.failures, 1)
+    assert.match(runtime.getAutomationState().usage.lastError, /temporary provider failure/)
+    assert.equal(runtime.lastError?.message, 'temporary provider failure')
+
+    const second = makeSession('error-then-success-2', [])
+    runtime.handleSessionEvent(second, appendTurn(second, 0, '我以后吃素，请记住。', '好的。'))
+    await runtime.idle()
+    assert.equal(calls, 2)
+    assert.equal(runtime.stats.failures, 1)
+    const usage = runtime.getAutomationState().usage
+    assert.equal(usage.autoCalls, 4)
+    assert.equal(usage.autoFailures, 2)
+    assert.equal(usage.autoUpdates, 1)
+    assert.equal(usage.lastError, null)
+    assert.equal(usage.lastErrorAt, null)
+    assert.equal(runtime.lastError, null)
+    assert.equal(saved.at(-1).usage.lastError, null)
+    assert.equal(saved.at(-1).usage.lastErrorAt, null)
+  } finally {
+    await runtime.dispose()
+  }
+})
+
+test('a successful manual memory sync clears a previous model error from usage and runtime state', async () => {
+  const saved = []
+  let calls = 0
+  const source = {
+    id: 'synthetic-source',
+    name: 'Synthetic Hub',
+    reviewed: true,
+    async collect() {
+      return {
+        name: 'Synthetic Hub',
+        reviewed: true,
+        entriesUsed: 1,
+        entriesTotal: 1,
+        entriesOmitted: 0,
+        text: 'synthetic material',
+      }
+    },
+  }
+  const runtime = createDigestRuntime({ logger: { warn() {} } }, FAST_CONFIG, {
+    store: {
+      loadSync: () => createEmptyStore(),
+      async save(data) { saved.push(structuredClone(data)) },
+    },
+    memorySources: [source],
+    now: () => NOW,
+    workspaceRoot: 'C:/synthetic/workspace',
+    callModel: async () => {
+      calls += 1
+      if (calls === 1) throw new Error('temporary manual failure')
+      return UPDATE_JSON
+    },
+  })
+  try {
+    const first = await runtime.syncMemorySource('synthetic-source')
+    assert.equal(first.ok, false)
+    assert.match(runtime.getAutomationState().usage.lastError, /temporary manual failure/)
+    assert.equal(runtime.lastError?.message, 'temporary manual failure')
+
+    const second = await runtime.syncMemorySource('synthetic-source')
+    assert.equal(second.ok, true)
+    assert.equal(second.changed, true)
+    const usage = runtime.getAutomationState().usage
+    assert.equal(usage.manualSyncCalls, 2)
+    assert.equal(usage.manualSyncFailures, 1)
+    assert.equal(usage.manualSyncSuccesses, 1)
+    assert.equal(usage.lastError, null)
+    assert.equal(usage.lastErrorAt, null)
+    assert.equal(runtime.lastError, null)
+    assert.equal(saved.at(-1).usage.lastError, null)
+    assert.equal(saved.at(-1).usage.lastErrorAt, null)
+  } finally {
+    await runtime.dispose()
+  }
+})
+
 test('runtime accepts and persists a summary longer than the former 3000-character cap', async () => {
   const prompts = []
   const saved = []

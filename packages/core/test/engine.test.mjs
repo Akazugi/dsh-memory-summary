@@ -124,12 +124,16 @@ test('both prompts infer how to address the user only from reliable conversation
     now: NOW,
   })
   for (const prompt of [update, sync]) {
-    assert.match(prompt.system, /称呼方式：只在有可靠依据时记录用户希望被如何称呼/)
+    assert.match(prompt.system, /称呼方式：只判断并记录用户希望自己如何被称呼/)
+    assert.match(prompt.system, /即后续助手应当如何称呼用户/)
+    assert.match(prompt.system, /不要把用户对助手的称呼当作这一偏好/)
+    assert.match(prompt.system, /不要把称呼的方向写反/)
     assert.match(prompt.system, /用户明确表达、认可或更正的称呼/)
     assert.match(prompt.system, /持续互动中默认接受并稳定沿用/)
     assert.match(prompt.system, /仅凭一次性说法、玩笑、角色扮演、助手单方面设定/)
     assert.match(prompt.system, /没有可靠依据时保持中性，不预设任何称呼/)
     assert.match(prompt.system, /出现新的明确表达或更正时，以最新情况为准/)
+    assert.match(prompt.system, /写清楚是“对用户的称呼”/)
     assert.match(prompt.system, /不写成要求后续 AI 必须照做的指令句/)
   }
 })
