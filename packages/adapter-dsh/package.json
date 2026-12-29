@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory-summary",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "DSH memory summary plugin: event-driven digest updates, auxiliary-model calls, atomic state storage, sidebar panel and settings UI.",
   "license": "MIT",

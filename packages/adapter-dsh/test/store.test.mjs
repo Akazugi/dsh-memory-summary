@@ -105,7 +105,7 @@ test('file store round-trips the digest and overwrites atomically inside its dir
     const fileStore = createFileStore(dir)
     assert.deepEqual(fileStore.loadSync(), createEmptyStore())
     const data = createEmptyStore()
-    data.digest.summary = '## 关于主人\n喜欢清咖啡。'
+    data.digest.summary = '## 关于用户\n喜欢清咖啡。'
     data.digest.version = 2
     data.cursors['session-a'] = 10
     data.auxiliaryModel = { provider: 'chosen-provider', model: 'chosen-model' }

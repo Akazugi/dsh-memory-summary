@@ -61,7 +61,7 @@ function splitText(text, size = 24) {
 
 const DIGEST_UPDATE = {
   action: 'update',
-  summary: '## 受控冒烟摘要\n- 2026-12-26 在隔离的 DSH SDK profile 中用合成对话验证记忆摘要插件。\n- 测试代号：蓝鲸一号；没有使用主人的真实会话。\n## 最近情况\n- 记忆摘要插件已真实加载，正在验证落盘与注入。',
+  summary: '## 受控冒烟摘要\n- 2026-12-26 在隔离的 DSH SDK profile 中用合成对话验证记忆摘要插件。\n- 测试代号：蓝鲸一号；没有使用用户的真实会话。\n## 最近情况\n- 记忆摘要插件已真实加载，正在验证落盘与注入。',
   reason: '合成冒烟对话',
 }
 

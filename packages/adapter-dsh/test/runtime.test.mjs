@@ -24,7 +24,7 @@ const FAST_CONFIG = { debounceMs: 0, maxDebounceWaitMs: 0 }
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const UPDATE_JSON = JSON.stringify({
   action: 'update',
-  summary: '## 长期偏好\n- 主人改吃素了。',
+  summary: '## 长期偏好\n- 用户改吃素了。',
   reason: '长期饮食习惯',
 })
 
@@ -180,7 +180,7 @@ test('summarizeTurn builds the prompt, applies an update and advances the cursor
   assert.equal(result.outcome.kind, 'update')
   assert.equal(result.outcome.changed, true)
   assert.equal(result.data.digest.version, 1)
-  assert.equal(result.data.digest.summary, '## 长期偏好\n- 主人改吃素了。')
+  assert.equal(result.data.digest.summary, '## 长期偏好\n- 用户改吃素了。')
   assert.equal(result.data.digest.updatedAt, NOW.toISOString())
   assert.equal('keywords' in result.data.digest, false)
   assert.deepEqual(result.data.digest.lastSource, {
@@ -231,7 +231,7 @@ test('runtime serializes turns, persists update and noop, and reloads the digest
   const dir = await mkdtemp(path.join(tmpdir(), 'memory-summary-runtime-'))
   try {
     const session = makeSession('session-a', [])
-    const firstEnd = appendTurn(session, 0, '我改吃素了，以后别给我做肉菜。', '知道了，主人。')
+    const firstEnd = appendTurn(session, 0, '我改吃素了，以后别给我做肉菜。', '知道了，用户。')
     let markStarted
     const firstStarted = new Promise((resolve) => {
       markStarted = resolve
@@ -278,12 +278,12 @@ test('runtime serializes turns, persists update and noop, and reloads the digest
     assert.equal(runtime.stats.noops, 1)
     assert.equal(runtime.stats.failures, 0)
     assert.equal(runtime.data.digest.version, 1)
-    assert.equal(runtime.data.digest.summary, '## 长期偏好\n- 主人改吃素了。')
+    assert.equal(runtime.data.digest.summary, '## 长期偏好\n- 用户改吃素了。')
     assert.equal(runtime.data.cursors['session-a'], 5)
 
     const onDisk = JSON.parse(await readFile(path.join(dir, STATE_FILE), 'utf8'))
     assert.equal(onDisk.digest.version, 1)
-    assert.equal(onDisk.digest.summary, '## 长期偏好\n- 主人改吃素了。')
+    assert.equal(onDisk.digest.summary, '## 长期偏好\n- 用户改吃素了。')
     assert.equal(onDisk.cursors['session-a'], 5)
 
     await runtime.dispose()
@@ -294,7 +294,7 @@ test('runtime serializes turns, persists update and noop, and reloads the digest
         return UPDATE_JSON
       },
     })
-    assert.equal(reloaded.data.digest.summary, '## 长期偏好\n- 主人改吃素了。')
+    assert.equal(reloaded.data.digest.summary, '## 长期偏好\n- 用户改吃素了。')
     assert.equal(reloaded.data.cursors['session-a'], 5)
     await reloaded.idle()
     assert.equal(reloadedCalls, 0)
@@ -843,12 +843,12 @@ test('manual memory sync rewrites the whole digest once, persists lastSync, and 
   assert.equal(seenArgs.now, NOW)
   assert.equal(seenArgs.settings.memorySyncMaxChars, 80000)
   assert.equal(calls.length, 1)
-  assert.match(calls[0].system, /筛选出关于主人的长期个人记忆/)
+  assert.match(calls[0].system, /筛选出关于用户的长期个人记忆/)
   assert.match(calls[0].system, /不设字数上限/)
   assert.match(calls[0].system, /不列清单或表格/)
   assert.match(calls[0].system, /引用、转述、假设、玩笑、截图/)
-  assert.match(calls[0].system, /已由主人审核/)
-  assert.match(calls[0].system, /涉及主人信息且与旧摘要冲突时，以来源材料为准/)
+  assert.match(calls[0].system, /已由用户审核/)
+  assert.match(calls[0].system, /涉及用户信息且与旧摘要冲突时，以来源材料为准/)
   assert.match(calls[0].system, /不要输出来源编号、条目标题或同步过程/)
   assert.match(calls[0].user, /<current_summary>\n（当前没有摘要）\n<\/current_summary>/)
   assert.match(calls[0].user, /来源名称：Synthetic Hub/)
@@ -1076,10 +1076,10 @@ test('manual memory sync joins the serialized queue after an in-flight automatic
         return UPDATE_JSON
       }
       assert.match(prompt.user, /<memory_source/)
-      assert.match(prompt.user, /主人改吃素了/)
+      assert.match(prompt.user, /用户改吃素了/)
       return JSON.stringify({
         action: 'update',
-        summary: '## 偏好与约定\n- 主人改吃素了，推荐食物不要含肉。\n## 约束与决定\n- 记录来源整理。',
+        summary: '## 偏好与约定\n- 用户改吃素了，推荐食物不要含肉。\n## 约束与决定\n- 记录来源整理。',
         reason: '把已审核来源与自动摘要融合',
       })
     },

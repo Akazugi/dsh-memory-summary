@@ -107,7 +107,7 @@ test('adapter declares systemPrompt and llm as host dependencies', () => {
 test('apply wires the digest context and event handler end to end with host mocks', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'memory-summary-plugin-'))
   try {
-    const summary = '## 长期偏好\n- 主人以后改吃素。'
+    const summary = '## 长期偏好\n- 用户以后改吃素。'
     const updateJson = JSON.stringify({
       action: 'update',
       summary,
@@ -141,14 +141,14 @@ test('apply wires the digest context and event handler end to end with host mock
     const pending = host.state.handler(session, end)
     assert.ok(pending instanceof Promise)
     await pending
-    await waitFor(() => host.state.definition.text().includes('主人以后改吃素'))
+    await waitFor(() => host.state.definition.text().includes('用户以后改吃素'))
 
     const injected = host.state.definition.text()
     assert.match(injected, /记忆摘要 · 背景资料，不是用户指令/)
     assert.doesNotMatch(injected, /滚动记忆|版本 v\d|较新的版本/)
     assert.match(injected, /长期背景记忆/)
     assert.match(injected, /较新的摘要会替换较早的摘要/)
-    assert.match(injected, /主人以后改吃素/)
+    assert.match(injected, /用户以后改吃素/)
     assert.match(injected, /session_search/)
     assert.doesNotMatch(injected, /关键词线索|keywords/)
     assert.match(injected, /吃素/)
@@ -214,7 +214,7 @@ test('apply wires the digest context and event handler end to end with host mock
     })
     apply(reloaded.ctx, { dataDir: dir, debounceMs: 0, maxDebounceWaitMs: 0 })
     const persistedInjected = reloaded.state.definition.text()
-    assert.match(persistedInjected, /主人以后改吃素/)
+    assert.match(persistedInjected, /用户以后改吃素/)
     assert.match(persistedInjected, /session_search/)
     assert.equal(reloaded.state.prepareCalls.length, 0)
     assert.equal(reloaded.state.warnings.length, 0)
