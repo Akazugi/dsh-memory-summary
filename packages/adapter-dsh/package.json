@@ -1,0 +1,47 @@
+{
+  "name": "dsh-memory-summary",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH memory summary plugin: event-driven digest updates, auxiliary-model calls, atomic state storage, sidebar panel and settings UI.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-alpha.1"
+  },
+  "scripts": {
+    "test": "node --test test/adapter.test.mjs test/runtime.test.mjs test/store.test.mjs test/transcript.test.mjs test/hub-source.test.mjs test/bridge.test.mjs test/client.test.mjs test/packaging.test.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general"
+      ]
+    }
+  }
+}

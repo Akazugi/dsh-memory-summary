@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Memory digest",
+    "description": "Maintains one living background digest from meaningful conversations and injects it as background context. You can manually merge approved Hub memory into the whole digest, restore archived history after confirmation, and choose this plugin's auxiliary model from the models DSH can currently call. Both automatic updates and manual sync use that model."
+  }
+}

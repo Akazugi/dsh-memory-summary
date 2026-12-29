@@ -1,0 +1,4 @@
+# Minimal DSH bundle row for dsh-memory-summary.
+- insert:
+    - id: dsh-memory-summary
+      name: dsh-memory-summary

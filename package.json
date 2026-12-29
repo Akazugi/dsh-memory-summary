@@ -1,0 +1,11 @@
+{
+  "name": "dsh-memory-summary-workspace",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Workspace for the dsh-memory-summary plugin: host-independent core plus DSH adapter.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/core/test/core.test.mjs packages/core/test/engine.test.mjs packages/adapter-dsh/test/adapter.test.mjs packages/adapter-dsh/test/runtime.test.mjs packages/adapter-dsh/test/store.test.mjs packages/adapter-dsh/test/transcript.test.mjs packages/adapter-dsh/test/hub-source.test.mjs packages/adapter-dsh/test/bridge.test.mjs packages/adapter-dsh/test/client.test.mjs packages/adapter-dsh/test/packaging.test.mjs"
+  }
+}

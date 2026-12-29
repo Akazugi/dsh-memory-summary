@@ -1,0 +1,24 @@
+# Dependencies and local package stores
+node_modules/
+.pnpm-store/
+
+# Local data and credentials (never commit)
+.env
+.env.*
+.credentials.yaml
+state.json
+*.pem
+*.key
+
+# Build and release artifacts
+/release/
+*.tgz
+dist/
+coverage/
+tmp/
+
+# Test and editor outputs
+*.log
+.DS_Store
+Thumbs.db
+_smoke_home/
